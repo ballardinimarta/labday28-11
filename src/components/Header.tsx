@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import clsx from 'clsx';
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import clsx from "clsx";
 
 export default function Header() {
   const pathname = usePathname();
@@ -26,7 +26,11 @@ export default function Header() {
       </div>
 
       <nav className="flex justify-center bg-[rgba(255,255,255,0.7)]">
-        <svg viewBox="0 0 2 3" aria-hidden="true" className="w-[2em] h-[3em] block">
+        <svg
+          viewBox="0 0 2 3"
+          aria-hidden="true"
+          className="w-[2em] h-[3em] block"
+        >
           <path
             d="M0,0 L1,2 C1.5,3 1.5,3 2,3 L2,0 Z"
             className="fill-[rgba(255,255,255,0.7)]"
@@ -39,11 +43,19 @@ export default function Header() {
           <NavItem href="/about" pathname={pathname}>
             About
           </NavItem>
-          <NavItem href="/sverdle" pathname={pathname} activeCheck={(p) => p.startsWith('/sverdle')}>
+          <NavItem
+            href="/sverdle"
+            pathname={pathname}
+            activeCheck={(p) => p.startsWith("/sverdle")}
+          >
             Sverdle
           </NavItem>
         </ul>
-        <svg viewBox="0 0 2 3" aria-hidden="true" className="w-[2em] h-[3em] block">
+        <svg
+          viewBox="0 0 2 3"
+          aria-hidden="true"
+          className="w-[2em] h-[3em] block"
+        >
           <path
             d="M0,0 L0,3 C0.5,3 0.5,3 1,2 L2,0 Z"
             className="fill-[rgba(255,255,255,0.7)]"
@@ -81,9 +93,9 @@ function NavItem({ href, children, pathname, activeCheck }: NavItemProps) {
 
   return (
     <li
-      aria-current={isActive ? 'page' : undefined}
+      aria-current={isActive ? "page" : undefined}
       className={clsx(
-        'relative h-full',
+        "relative h-full",
         isActive &&
           "before:content-[''] before:w-0 before:h-0 before:absolute before:top-0 before:left-[calc(50%-6px)] before:border-[6px] before:border-transparent before:border-t-[var(--color-theme-1)]"
       )}
@@ -91,8 +103,10 @@ function NavItem({ href, children, pathname, activeCheck }: NavItemProps) {
       <Link
         href={href}
         className={clsx(
-          'flex h-full items-center px-[0.5rem] font-bold text-[0.8rem] uppercase tracking-[0.1em] no-underline transition-colors duration-200',
-          isActive ? 'text-[var(--color-text)]' : 'text-[var(--color-text)] hover:text-[var(--color-theme-1)]'
+          "flex h-full items-center px-[0.5rem] font-bold text-[0.8rem] uppercase tracking-[0.1em] no-underline transition-colors duration-200",
+          isActive
+            ? "text-[var(--color-text)]"
+            : "text-[var(--color-text)] hover:text-[var(--color-theme-1)]"
         )}
       >
         {children}
@@ -100,4 +114,3 @@ function NavItem({ href, children, pathname, activeCheck }: NavItemProps) {
     </li>
   );
 }
-

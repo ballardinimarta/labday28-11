@@ -1,16 +1,16 @@
-import { cookies } from 'next/headers';
-import { Game } from '../lib/game/game';
-import SverdleGame from './SverdleGame';
-import type { Metadata } from 'next';
+import { cookies } from "next/headers";
+import { Game } from "../lib/game/game";
+import SverdleGame from "./SverdleGame";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Sverdle',
-  description: 'A Wordle clone written in SvelteKit (ported to Next.js)',
+  title: "Sverdle",
+  description: "A Wordle clone written in SvelteKit (ported to Next.js)",
 };
 
 export default async function Page() {
   const cookieStore = await cookies();
-  const game = new Game(cookieStore.get('sverdle')?.value);
+  const game = new Game(cookieStore.get("sverdle")?.value);
 
   return (
     <SverdleGame
@@ -20,4 +20,3 @@ export default async function Page() {
     />
   );
 }
-

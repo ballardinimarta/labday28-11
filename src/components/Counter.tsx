@@ -1,7 +1,12 @@
-'use client';
+"use client";
 
-import { useSpring, useTransform, motion, useMotionValueEvent } from 'framer-motion';
-import { useState } from 'react';
+import {
+  useSpring,
+  useTransform,
+  motion,
+  useMotionValueEvent,
+} from "framer-motion";
+import { useState } from "react";
 
 function modulo(n: number, m: number) {
   // handle negative numbers
@@ -17,12 +22,15 @@ export default function Counter() {
 
   const [currentValue, setCurrentValue] = useState(0);
 
-  useMotionValueEvent(count, 'change', (latest) => {
+  useMotionValueEvent(count, "change", (latest) => {
     setCurrentValue(latest);
   });
 
   const offset = useTransform(count, (value) => modulo(value, 1));
-  const transform = useTransform(offset, (value) => `translate(0, ${100 * value}%)`);
+  const transform = useTransform(
+    offset,
+    (value) => `translate(0, ${100 * value}%)`
+  );
 
   const handleDecrease = () => {
     const newTarget = target - 1;
@@ -47,7 +55,7 @@ export default function Counter() {
           <path
             d="M0,0.5 L1,0.5"
             className="stroke-[#444] stroke-[2px]"
-            style={{ vectorEffect: 'non-scaling-stroke' }}
+            style={{ vectorEffect: "non-scaling-stroke" }}
           />
         </svg>
       </button>
@@ -78,11 +86,10 @@ export default function Counter() {
           <path
             d="M0,0.5 L1,0.5 M0.5,0 L0.5,1"
             className="stroke-[#444] stroke-[2px]"
-            style={{ vectorEffect: 'non-scaling-stroke' }}
+            style={{ vectorEffect: "non-scaling-stroke" }}
           />
         </svg>
       </button>
     </div>
   );
 }
-
